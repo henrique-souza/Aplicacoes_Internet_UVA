@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como funciona a consulta de CEP | Meu portfólio</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/cep.css" />
+    <link rel="icon" href="../imagens/favicon.ico" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <nav class="container barra-navegacao" aria-label="Navegação principal">
+        <a class="marca" href="../index.html">
+          <span class="marca-simbolo" aria-hidden="true">&lt;/&gt;</span> Meu portfólio
+        </a>
+        <a href="../index.html#consulta-cep">Voltar à consulta de CEP</a>
+      </nav>
+    </header>
+    <main class="container secao guia-cep">
+      <h1>Como funciona a consulta de CEP</h1>
+      <section>
+        <h2>O que é uma API?</h2>
+        <p>
+          Uma interface de programação de aplicações (API) define como um programa
+          pode usar recursos de outro. O ViaCEP, por exemplo, especifica qual URL
+          consultar, como enviar os oito dígitos do CEP e quais campos a aplicação
+          pode ler na resposta. Assim, o portfólio usa a base de endereços do serviço
+          sem precisar manter uma cópia dela.
+        </p>
+        <p><a href="https://developer.mozilla.org/pt-BR/docs/Glossary/API">Definição de API na MDN</a> · <a href="https://viacep.com.br/">Documentação do ViaCEP</a></p>
+      </section>
+      <section>
+        <h2>O que é uma requisição HTTP?</h2>
+        <p>
+          É uma mensagem que um cliente, como o navegador, envia a um servidor.
+          O método indica a operação desejada e a URL identifica o recurso. Ao
+          consultar 01001-000, a função <code>fetch()</code> envia uma requisição
+          <code>GET</code> para <code>/ws/01001000/json/</code> no ViaCEP.
+          O servidor responde com um código de status e, nesse exemplo, os dados
+          do endereço no corpo da resposta.
+        </p>
+        <p>
+          Um status <code>200 OK</code> indica que o servidor processou a consulta.
+          A aplicação ainda verifica o campo <code>erro</code>, pois o ViaCEP
+          também pode responder que um CEP de oito dígitos não foi encontrado.
+        </p>
+        <p><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview">Visão geral do HTTP na MDN</a></p>
+      </section>
+      <section>
+        <h2>Por que usar JSON?</h2>
+        <p>
+          JSON (JavaScript Object Notation) é um formato de texto para representar
+          dados estruturados. É leve e pode ser lido por programas escritos em
+          diferentes linguagens. Neste trecho da resposta, cada chave identifica
+          um dado do endereço e o texto ao lado é seu valor.
+        </p>
+        <pre><code>{
+  "cep": "01001-000",
+  "logradouro": "Praça da Sé",
+  "bairro": "Sé",
+  "localidade": "São Paulo",
+  "uf": "SP"
+}</code></pre>
+        <p>
+          No JavaScript, <code>await resposta.json()</code> converte o corpo da
+          resposta em um objeto. A página então lê <code>localidade</code> para
+          preencher o campo Cidade. O CEP vem como texto, o que preserva o zero inicial.
+        </p>
+        <p><a href="https://www.rfc-editor.org/rfc/rfc8259">Especificação do JSON (RFC 8259)</a> · <a href="https://viacep.com.br/ws/01001000/json/">Resposta completa do ViaCEP</a></p>
+      </section>
+    </main>
+  </body>
+</html>

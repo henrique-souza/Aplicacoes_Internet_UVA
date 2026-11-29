@@ -8,6 +8,7 @@ const nome = document.querySelector("#nome");
 const mensagem = document.querySelector("#mensagem");
 const contador = document.querySelector("#contador");
 const retorno = document.querySelector("#retorno");
+
 function atualizarContador() {
   contador.textContent = `${mensagem.value.length} de ${mensagem.maxLength} caracteres`;
 }

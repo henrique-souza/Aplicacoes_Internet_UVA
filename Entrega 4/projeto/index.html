@@ -9,8 +9,10 @@
       content="Conheça meu perfil, meus interesses em desenvolvimento back-end e minha jornada de aprendizado em tecnologia."
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/cep.css" />
     <link rel="icon" type="image/x-icon" href="imagens/favicon.ico" />
-    <script src="script.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
+    <script src="js/consulta-cep.js" defer></script>
   </head>
 
   <body>
@@ -52,6 +54,7 @@
             <li><a href="#sobre">Sobre mim</a></li>
             <li><a href="#interesses">Interesses</a></li>
             <li><a href="#estudos">Estudos</a></li>
+            <li><a href="#consulta-cep">Consulta de CEP</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
         </nav>
@@ -112,9 +115,10 @@
           <p>
             Este portfólio começou como minha primeira página da disciplina,
             criada com HTML5. Na segunda entrega, usei CSS3 para adaptar o
-            layout a diferentes telas. Nesta terceira entrega, usei JavaScript
+            layout a diferentes telas. Na terceira entrega, usei JavaScript
             para validar o formulário de contato e contar os caracteres da
-            mensagem.
+            mensagem. Na quarta, conectei o portfólio ao ViaCEP para buscar
+            endereços brasileiros.
           </p>
         </div>
       </section>
@@ -256,6 +260,49 @@
         </div>
       </section>
       <section
+        class="container secao consulta-cep"
+        id="consulta-cep"
+        aria-labelledby="titulo-cep"
+      >
+        <div class="apresentacao-cep">
+          <h2 id="titulo-cep">Consulta de CEP</h2>
+          <p>Encontre o endereço de um CEP brasileiro na base do ViaCEP.</p>
+          <a href="paginas/como-funciona.html">Como a consulta usa API, HTTP e JSON</a>
+        </div>
+
+        <div class="painel-cep">
+          <form id="form-cep" novalidate>
+            <label for="cep">CEP</label>
+            <p id="ajuda-cep">Digite os oito números, com ou sem hífen.</p>
+            <div class="controles-cep">
+              <input
+                id="cep"
+                name="cep"
+                type="text"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                placeholder="Ex.: 01001-000"
+                aria-describedby="ajuda-cep status-cep"
+                required
+              />
+              <button type="submit" class="botao">Consultar CEP</button>
+            </div>
+            <p id="status-cep" role="status" aria-atomic="true"></p>
+          </form>
+
+          <section id="resultado-cep" aria-labelledby="titulo-endereco" hidden>
+            <h3 id="titulo-endereco">Endereço encontrado</h3>
+            <dl class="dados-cep">
+              <div><dt>CEP</dt><dd data-campo="cep"></dd></div>
+              <div><dt>Logradouro</dt><dd data-campo="logradouro"></dd></div>
+              <div><dt>Bairro</dt><dd data-campo="bairro"></dd></div>
+              <div><dt>Cidade</dt><dd data-campo="localidade"></dd></div>
+              <div><dt>Estado</dt><dd data-campo="estado"></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+      <section
         class="container secao"
         id="contato"
         aria-labelledby="titulo-contato"
@@ -305,7 +352,7 @@
 
     <footer class="rodape">
       <div class="container rodape-conteudo">
-        <p>Projeto acadêmico · Aplicações para Internet · Entrega 3</p>
+        <p>Projeto acadêmico · Aplicações para Internet · Entrega 4</p>
         <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </footer>

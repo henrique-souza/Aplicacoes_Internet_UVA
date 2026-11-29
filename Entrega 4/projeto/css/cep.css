@@ -1,0 +1,96 @@
+.consulta-cep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.apresentacao-cep p {
+  max-width: 35ch;
+  margin-bottom: 1rem;
+}
+
+.painel-cep {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-superficie);
+}
+
+.controles-cep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+#cep {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+#cep[aria-invalid="true"] {
+  border-color: #a12821;
+}
+
+.controles-cep button {
+  cursor: pointer;
+}
+
+.controles-cep button:disabled {
+  background: var(--cor-texto);
+  cursor: progress;
+}
+
+#status-cep:not(:empty) {
+  margin-top: 1rem;
+}
+
+#resultado-cep {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.dados-cep {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.dados-cep dt {
+  font-size: 0.875rem;
+}
+
+.dados-cep dd {
+  color: var(--cor-titulo);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.guia-cep {
+  max-width: 44rem;
+}
+
+.guia-cep section {
+  margin-top: 2.5rem;
+}
+
+.guia-cep p + p {
+  margin-top: 0.75rem;
+}
+
+.guia-cep pre {
+  margin-block: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--cor-titulo);
+  border-radius: 8px;
+  color: var(--cor-superficie);
+}
+
+@media (max-width: 800px) {
+  .consulta-cep {
+    grid-template-columns: 1fr;
+  }
+}

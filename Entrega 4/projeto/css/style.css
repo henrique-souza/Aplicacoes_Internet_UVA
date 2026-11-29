@@ -399,7 +399,8 @@ html:has(#aviso[open]) {
   max-width: 40rem;
 }
 
-#form-contato label {
+#form-contato label,
+#form-cep label {
   display: block;
   margin-bottom: 0.25rem;
   color: var(--cor-titulo);
@@ -407,7 +408,8 @@ html:has(#aviso[open]) {
 }
 
 #form-contato input,
-#form-contato textarea {
+#form-contato textarea,
+#cep {
   display: block;
   width: 100%;
   padding: 0.65rem 0.85rem;
